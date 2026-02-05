@@ -1,0 +1,1 @@
+I learned more about trunk and vlans and had a little more practice with setting the gateway address of each vlan
