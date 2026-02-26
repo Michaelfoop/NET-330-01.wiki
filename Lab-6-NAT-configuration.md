@@ -56,4 +56,49 @@ R1(config-if)#exit
 - This was for determining the inside and outside NAT interfaces, inside being the internal network and outside being whatever is connected to the serial port of the router
 
 
+<br>
+
+# Lab 2
+
+This lab was basically telling us to do the commands we learned before on our own (sorta)
+
+We also learned a bit about address pools and access lists; Address Pools hold a number of IP addresses that the internal network clients can use (only 1 in this case), and the access list has the list of clients that are allowed to use the pool
+
+```
+Router>enable
+Router#configure terminal
+R1(config)#interface fastethernet 0/0
+R1(config-if)#ip address 192.168.0.1 255.255.255.0
+R1(config-if)#no shutdown
+R1(config-if)#exit
+R1(config)#interface serial 0/0/0
+R1(config-if)#ip address 30.0.0.1 255.0.0.0
+R1(config-if)#no shutdown
+R1(config-if)#exit
+```
+
+- Router 1 Configuration ^^
+
+```
+Router>enable
+Router#configure terminal
+R2(config)#interface fastethernet 0/0
+R2(config-if)#ip address 20.0.0.1 255.0.0.0
+R2(config-if)#no shutdown
+R2(config-if)#exit
+R2(config)#interface serial 0/0/0
+R2(config-if)#ip address 30.0.0.2 255.0.0.0
+R2(config-if)#no shutdown
+R2(config-if)#exit
+```
+
+- Router 2 Configuration ^^
+
+****
+
+And then on Router 1 we have to set the default route to router to
+
+```
+R1(config)#ip route 0.0.0.0 0.0.0.0 30.0.0.2
+```
 
