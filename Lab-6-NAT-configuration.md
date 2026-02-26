@@ -4,6 +4,8 @@ Setting the NAT wasn't too bad to figure out. Basically, it's making the router 
 
 In this lab, we did that for both Routers 0 and 1, as they both had their own internal networks
 
+****
+
 ```
 Router>enable
 Router#configure terminal
@@ -64,6 +66,8 @@ This lab was basically telling us to do the commands we learned before on our ow
 
 We also learned a bit about address pools and access lists; Address Pools hold a number of IP addresses that the internal network clients can use (only 1 in this case), and the access list has the list of clients that are allowed to use the pool
 
+****
+
 ```
 Router>enable
 Router#configure terminal
@@ -102,3 +106,33 @@ And then on Router 1 we have to set the default route to router to
 R1(config)#ip route 0.0.0.0 0.0.0.0 30.0.0.2
 ```
 
+And then also set the outside and inside NAT interfaces
+
+```
+R1(config)#interface FastEthernet0/0  
+R1(config)#ip nat inside  
+R1(config)#exit
+R1(config)#interface Serial0/0/0  
+R1(config)#ip nat outside  
+R1(config)#exit
+```
+
+****
+
+NAT pool and access list for internal hosts
+
+```
+R1(config)#ip nat pool test 30.0.0.120 30.0.0.120 netmask 255.0.0.0
+R1(config)#access-list 1 permit 192.168.0.0 0.0.0.255
+R1(config)#ip nat inside source list 1 pool test overload
+```
+
+- That last command pretty much assigns them together. The overload part means that the IP can be used by as many as 64,000 clients
+
+****
+
+Show the NAT table
+
+```
+R1#show ip nat translations
+```
