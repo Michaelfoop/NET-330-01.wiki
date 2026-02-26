@@ -58,7 +58,7 @@ R1(config-if)#exit
 
 <br>
 
-# Lab 2
+# Lab 6-2
 
 This lab was basically telling us to do the commands we learned before on our own (sorta)
 
