@@ -68,6 +68,8 @@ We also learned a bit about address pools and access lists; Address Pools hold a
 
 ****
 
+- Router 1 Configuration
+
 ```
 Router>enable
 Router#configure terminal
@@ -81,7 +83,7 @@ R1(config-if)#no shutdown
 R1(config-if)#exit
 ```
 
-- Router 1 Configuration ^^
+- Router 2 Configuration
 
 ```
 Router>enable
@@ -95,8 +97,6 @@ R2(config-if)#ip address 30.0.0.2 255.0.0.0
 R2(config-if)#no shutdown
 R2(config-if)#exit
 ```
-
-- Router 2 Configuration ^^
 
 ****
 
