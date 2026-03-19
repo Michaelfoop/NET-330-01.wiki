@@ -1,6 +1,6 @@
 # Configuring OSPF
 
-- To configure OSPF on each router, I would have to type in 2 commands
+## To configure OSPF on each router, I would have to type in 2 commands
 
 This command creates an OSPF instance
 
